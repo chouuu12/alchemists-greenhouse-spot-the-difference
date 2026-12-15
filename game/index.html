@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Alchemist's Greenhouse — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="flask"></span></div>
+      <div class="brand-text">
+        <h1>The Alchemist&rsquo;s Greenhouse</h1>
+        <p id="scene-name">Glasshouse at Midnight</p>
+      </div>
+    </div>
+
+    <div id="counter" role="status" aria-live="polite">
+      <span id="counter-big">9 LEFT</span>
+      <span id="counter-sub">FOUND 0 OF 9</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Combo</label><strong id="combo">&times;1</strong></div>
+      <div class="stat"><label>Time</label><strong id="timer">3:00</strong></div>
+    </div>
+
+    <nav class="tools" aria-label="Game tools">
+      <button id="btn-hint" type="button" title="Hint (H)">Hint</button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-restart" type="button" title="Restart (R)">Restart</button>
+      <button id="btn-levels" type="button" title="Levels (L)">Levels</button>
+      <button id="btn-mute" type="button" title="Sound (M)">Sound On</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <figure class="panel" id="panel-a">
+      <canvas id="canvas-a" width="900" height="705"></canvas>
+      <figcaption><span class="tag">A</span> The original</figcaption>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>&#10022;</span></div>
+    <figure class="panel" id="panel-b">
+      <canvas id="canvas-b" width="900" height="705"></canvas>
+      <figcaption><span class="tag alt">B</span> The mirror twin</figcaption>
+    </figure>
+
+    <section id="overlay" hidden>
+      <div id="overlay-card"></div>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <div id="dots" aria-hidden="true"></div>
+    <p id="message">Click a difference in either picture. Wrong clicks cost 5 seconds.</p>
+    <p class="keys">Arrows / WASD move &middot; Tab swaps panel &middot; Enter marks &middot; H hint &middot; P pause</p>
+  </footer>
+</div>
+
+<script src="src/helpers.js"></script>
+<script src="src/scenes-a.js"></script>
+<script src="src/scenes-b.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
